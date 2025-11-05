@@ -1,5 +1,6 @@
 ## Overview
-Whole-genome shotgun sequencing (WGS) data are being generated rapidly for all species. High coverage sequencing data for thousands to hundreds of thousands of individuals are flooding into science communities, posing a real challenge to process and utilize the large data set efficiently. FastCall3 is a superfast variant calling and genotyping software for WGS data, which was designed to replace the combination of [FastCall](https://github.com/PlantGeneticsLab/TIGER/wiki/FastCall) and [HapScanner](https://github.com/PlantGeneticsLab/TIGER/wiki/HapScanner). FastCall3 is optimized for easy data management and high speed. It works for species with disomic inheritance, e.g. diploid species or allopolyploid species, including both inbreds and outcrossers.
+
+In this version 3 update, FastCall achieves faster execution speed, enhanced stability, and a streamlined workflow by removing the redundant indel calling function. The usage and command-line parameters remain unchanged from [FastCall2](https://github.com/PlantGeneticsLab/TIGER/wiki/FastCall-2) to ensure backward compatibility. The core improvement in FastCall3 lies in the calling process, which now focuses exclusively on SNPs. This shift to a unified, binary storage format for variants enables FastCall3 to rapidly screen variations in diverse data types, such as RNA-seq or ultra-low-coverage WGS data.
 
 FastCall3 has 5 modules,
 
@@ -8,12 +9,12 @@ FastCall3 has 5 modules,
 3. **vlib**. This module is to view the genetic variation library, converting the library file from binary format to human readable format. Module vlib is optional in FastCall3.
 4. **clib**. This module is used to customize the genetic variation library by selecting a subset of variations from an existing library file. Module clib is optional in FastCall3.
 5. **scan**. This module is used to genotype all individuals based on a provided genetic variation library.
-  
+
 ## Prerequisites
 
 Java 17
 
-https://www.oracle.com/java/technologies/javase/javase8-archive-downloads.html
+https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html
 
 Samtools
 
@@ -26,156 +27,163 @@ FastCall3 has 5 modules, which is described in the overview.
 
 For **disc**, the options of are listed below.
 ```
--app	App name.
+-app	App name
 
--mod	Module name of FastCall 2.
+-mod	Module name of FastCall 2
 
--a		Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labled as numbers (1,2,3,4,5...). It is recommanded to use reference chromosome while perform variation discovery for each chromosome because loading reference genome would be much faster.
+-a		Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labled as numbers (1,2,3,4,5...). It is recommanded to use reference chromosome while perform variation discovery for each chromosome because loading reference genome would be much faster
 
--b		The taxaBamMap file contains information of taxon and its corresponding bam files. The bam file should have .bai file in the same folder. The template of the taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/taxaBamMap.txt).
+-b		The taxaBamMap file contains information of taxon and its corresponding bam files. The bam file should have .bai file in the same folder.
 
--c		The switch of base alignment quality (BAQ) computaiton, 0 is diabled and 1 is enbabled. It is 0 by default.
+-c		The switch of base alignment quality (BAQ) computaiton, 0 is diabled and 1 is enbabled. 
+		(0 by default)
 
--d		Minimum mapping quality (MQ) for an alignment to be used for variation calling. It is 30 by default.
+-d		Minimum mapping quality (MQ) for an alignment to be used for variation calling. 
+		(30 by default)
 
--e &ensp;&ensp;&ensp;&ensp; Minimum base quality (BQ) for a base to be used for variation calling. It is 20 by default.
+-e		Minimum base quality (BQ) for a base to be used for variation calling. 
+		(20 by default)
 
--f &ensp;&ensp;&ensp;&ensp;&nbsp; Minimum read depth count (MDC) for variation calling, meaning that sites with depth lower than the minimum will not be taken into account for variation discovery. It is 2 by default.
+-f		Minimum read depth count (MDC) for variation calling, meaning that sites with depth lower than the minimum will not be taken into account for variation discovery. 
+		(2 by default)
 
--g &ensp;&ensp;&ensp;&ensp; Minimum read depth ratio (MiDR) for variation calling, meaning that sites with depth lower than the MiDR of the individual sequencing coverage will not be considered for variation discovery. It is 0.2 by default.
+-g		Minimum read depth ratio (MiDR) for variation calling, meaning that sites with depth lower than the MiDR of the individual sequencing coverage will not be considered for variation discovery. 
+		(0.2 by default)
 
--h &ensp;&ensp;&ensp;&ensp; Maximum read depth ratio (MaDR) for variation calling, meaning that sites with depth higher than the MaDR of the individual sequencing coverage will not be considered for variation discovery. It is 3 by default.
+-h		Maximum read depth ratio (MaDR) for variation calling, meaning that sites with depth higher than the MaDR of the individual sequencing coverage will not be considered for variation discovery. 
+		(3 by default)
 
--i &ensp;&ensp;&ensp;&ensp;&nbsp; Homozygous ratio (HoR) for variation calling, meaning that the depth of alternative allele is greater than HoR are considered to homozygous. It is 0.8 by default.
+-i		Homozygous ratio (HoR) for variation calling, meaning that the depth of alternative allele is greater than HoR are considered to homozygous. 
+		(0.8 by default)
 
--j &ensp;&ensp;&ensp;&ensp;&nbsp; Heterozygous ratio (HeR) for variation calling, meaning that the depth of alternative allele is greater than HeR and less than (1-HeR) are considered to be hets. It is 0.35 by default.
+-j		Heterozygous ratio (HeR) for variation calling, meaning that the depth of alternative allele is greater than HeR and less than (1-HeR) are considered to be hets. 
+		(0.35 by default)
 
--k &ensp;&ensp;&ensp;&ensp; Third allele depth ratio (TDR) for variation calling. If the depth of the third allele is greater than TDR by the individual coverage, the site will be ignored. Otherwise, the third allele will be considered as sequencing error. It is 0.2 by default.
+-k		Third allele depth ratio (TDR) for variation calling. If the depth of the third allele is greater than TDR by the individual coverage, the site will be ignored. Otherwise, the third allele will be considered as sequencing error. 
+		(0.2 by default)
 
--l &ensp;&ensp;&ensp;&ensp;&nbsp; Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
+-l		Chromosome or region on which genotyping will be performed. 
+		(e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000)
 
--m &ensp;&ensp;&ensp;&nbsp; Number of threads (taxa number to be processed at the same time). It is 32 by default.
+-m		Number of threads (taxa number to be processed at the same time). 
+		(32 by default)
 
--n &ensp;&ensp;&ensp;&ensp; Individual genotype output directory.
+-n		Individual genotype output directory.
 
--o &ensp;&ensp;&ensp;&ensp; The path of samtools.	
+-o		The path of samtools.	
 ```
+The template of the taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/taxaBamMap.txt)
 
 Here is an example of running module disc of FastCall3 from command line,
 
 `java -Xmx100g -jar TIGER.jar -app FastCall2 -mod disc -a chr001.fa -b taxaBamMap.txt -c 0 -d 30 -e 20 -f 2 -g 0.2 -h 3 -i 0.8 -j 0.35 -k 0.2 -l 1 -m 32 -n /ing -o /usr/local/bin/samtools > log.txt &`
 
 <br/>
-
-
+<hr/>
 
 For **blib**, the options of are listed below.
-
 ```
--app &ensp;&nbsp; App name.
+-app	App name.
 
--mod &ensp; Module name of FastCall 2.
+-mod	Module name of FastCall 2.
 
--a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labelled as numbers (1,2,3,4,5...).
+-a		Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labelled as numbers (1,2,3,4,5...).
 
--b &ensp;&ensp;&ensp;&ensp; Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
+-b		Chromosome or region on which genotyping will be performed
+		(e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
 
--c &ensp;&ensp;&ensp;&ensp; Minor allele occurrence threshold, representing the minimum number of taxa where the minor allele exist. It is 2 by default.
+-c		Minor allele occurrence threshold, representing the minimum number of taxa where the minor allele exist. 
+		(2 by default)
 
--d &ensp;&ensp;&ensp;&ensp; Number of threads (taxa number to be processed at the same time). It is 32 by default.;
+-d		Number of threads (taxa number to be processed at the same time). 
+		(32 by default)
 
--e &ensp;&ensp;&ensp;&ensp; Individual genotype directory.
+-e		Individual genotype directory.
 
--f &ensp;&ensp;&ensp;&ensp;&nbsp; Variation library directory.
+-f		Variation library directory.
 ```
-
-<br/>
 
 Here is an example of running module blib of FastCall3 from command line,
 
 `java -Xmx100g -jar TIGER.jar -app FastCall2 -mod blib -a chr001.fa -b 1 -c 2 -d 32 -e /ing -f /vLib > log.txt &`
 
 <br/>
-
-
+<hr/>
 
 For **vlib**, the options of are listed below.
-
 ```
--app &ensp;&nbsp; App name.
+-app	App name.
 
--mod &ensp; Module name of FastCall 2.
+-mod	Module name of FastCall 2.
 
--a &ensp;&ensp;&ensp;&ensp; The input genetic variation library file in binary format.
+-a		The input genetic variation library file in binary format.
 
--b &ensp;&ensp;&ensp;&ensp; The output genetic variation library file in text format.
+-b		The output genetic variation library file in text format.
 ```
-
-<br/>
 
 Here is an example of running module vlib of FastCall3 from command line,
 
-`java -Xmx100g -jar TIGER.jar -app FastCall2 -mod blib -a input.lib.gz -b output.lib.txt > log.txt &`
+`java -Xmx100g -jar TIGER.jar -app FastCall2 -mod vlib -a input.lib.gz -b output.lib.txt > log.txt &`
 
 <br/>
-
-
+<hr/>
 
 For **clib**, the options of are listed below.
-
 ```
--app &ensp;&nbsp; App name.
+-app	App name.
 
--mod &ensp; Module name of FastCall3.
+-mod	Module name of FastCall3.
 
--a &ensp;&ensp;&ensp;&ensp; The input genetic variation library file in binary format.
+-a		The input genetic variation library file in binary format.
 
--b &ensp;&ensp;&ensp;&ensp; The user provided file with custom positions. The template of the custom position file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/CustomPosition.txt).
+-b		The user provided file with custom positions.
 
--c &ensp;&ensp;&ensp;&ensp; The output custom genetic variation library file.
+-c		The output custom genetic variation library file.
 ```
-
-<br/>
+The template of the custom position file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/CustomPosition.txt).
 
 Here is an example of running module clib of FastCall3 from command line,
 
 `java -Xmx 100 g -jar TIGER. Jar -app FastCall3 -mod clib -a input. Lib. Gz -b custom_positions. Txt -c output_subset. Lib. Gz > log. Txt &`
 
 <br/>
-
-
+<hr/>
 
 For **scan**, the options of are listed below.
 
 ```
--app &ensp;&nbsp; App name.
+-app	App name.
 
--mod &ensp; Module name of FastCall 2.
+-mod	Module name of FastCall 2.
 
--a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labelled as numbers (1,2,3,4,5...). It is recommended to use reference chromosome while perform genotyping for each chromosome because loading reference genome would be much faster.
+-a		Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labelled as numbers (1,2,3,4,5...). It is recommended to use reference chromosome while perform genotyping for each chromosome because loading reference genome would be much faster.
 
--b &ensp;&ensp;&ensp;&ensp; The taxaBamMap file contains information of taxon and its corresponding bam files. The bam file should have .bai file in the same folder. The template of the taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/taxaBamMap.txt).
+-b		The taxaBamMap file contains information of taxon and its corresponding bam files. The bam file should have .bai file in the same folder.
 
--c &ensp;&ensp;&ensp;&ensp; The genetic variation library file, which is from step 2.
+-c		The genetic variation library file, which is from step 2.
 
--d &ensp;&ensp;&ensp;&ensp; Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1, Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
+-d		Chromosome or region on which genotyping will be performed.
+		(e.g. chromosome 1 is designated as 1, Region 1bp to 100000bp on chromosome 1 is 1:1,100000)
 
--e &ensp;&ensp;&ensp;&ensp; The switch of base alignment quality (BAQ) computaiton, 0 is diabled and 1 is enbabled. It is 0 by default.
+-e		The switch of base alignment quality (BAQ) computaiton, 0 is diabled and 1 is enbabled. 
+		(0 by default)
 
--f &ensp;&ensp;&ensp;&ensp;&nbsp; Minimum mapping quality (MQ) for an alignment to be used for genotyping. It is 30 by default.
+-f		Minimum mapping quality (MQ) for an alignment to be used for genotyping. 
+		(30 by default)
 
--g &ensp;&ensp;&ensp;&ensp; Minimum base quality (BQ) for a base to be used for genotyping. It is 20 by default.
+-g		Minimum base quality (BQ) for a base to be used for genotyping. 
+		(20 by default)
 
--h &ensp;&ensp;&ensp;&ensp; Combined error rate of sequencing and misalignment. Heterozygous read mapping are more likely to be genotyped as homozygote when the combined error rate is high.
+-h		Combined error rate of sequencing and misalignment. Heterozygous read mapping are more likely to be genotyped as homozygote when the combined error rate is high.
 
--i &ensp;&ensp;&ensp;&ensp;&nbsp; The path of samtools.
+-i		The path of samtools.
 
--j &ensp;&ensp;&ensp;&ensp;&nbsp; Number of threads. It is 32 by default.
+-j		Number of threads. 
+		(32 by default)
 
--k &ensp;&ensp;&ensp;&ensp; The directory of VCF output.
+-k		The directory of VCF output.
 ```
-
-<br/>
+The template of the taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/taxaBamMap.txt).
 
 Here is an example of running module scan of FastCall3 from command line,
 
