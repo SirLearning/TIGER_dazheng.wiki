@@ -1,6 +1,6 @@
 ## Overview
 
-In this version 3 update, FastCall achieves faster execution speed, enhanced stability, and a streamlined workflow by removing the redundant indel calling function. The usage and command-line parameters remain unchanged from [FastCall2](https://github.com/PlantGeneticsLab/TIGER/wiki/FastCall-2) to ensure backward compatibility. The core improvement in FastCall3 lies in the calling process, which now focuses exclusively on SNPs. This shift to a unified, binary storage format for variants enables FastCall3 to rapidly screen variations in diverse data types, such as RNA-seq or ultra-low-coverage WGS data.
+In this version 3 update, FastCall achieves faster execution speed, enhanced stability, and a streamlined workflow by removing the redundant function for recording indels. The usage and command-line parameters remain unchanged from [FastCall2](https://github.com/PlantGeneticsLab/TIGER/wiki/FastCall-2) to ensure backward compatibility. The core improvement in FastCall3 lies in the calling process, which now focuses exclusively on variant sites themselves, omitting additional sequence information for indels. This shift to a unified, binary storage format for variants enables FastCall3 to rapidly screen variations in diverse data types, such as RNA-seq or ultra-low-coverage WGS data.
 
 FastCall3 has 5 modules,
 
@@ -12,30 +12,31 @@ FastCall3 has 5 modules,
 
 ## Prerequisites
 
-Java 17
+Java 8-17
 
-https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html
+- FastCall3 is compatible with Java versions 8 through 17. Later versions may function but could trigger warnings from dependency packages.
+- [download](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
 
-Samtools
+Samtools $>=$ 1.21
 
-https://www.htslib.org/
-
-Note: The current version of FastCall 3 was tested based on samtools-1.21. It is recommanded to install samtools-1.21. The results of FastCall 3 are not guaranteed if other version of samtools are used.
+- Version 1.21 or above is recommended. Our tests show samtools-1.21 provides an approximate 20% speedup compared to version 1.18.
+- [download](https://www.htslib.org/)
 
 ## Usage
+
 FastCall3 has 5 modules, which is described in the overview.
 
 For **disc**, the options of are listed below.
 ```
 -app	App name
 
--mod	Module name of FastCall 2
+-mod	Module name of FastCall3
 
--a		Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labled as numbers (1,2,3,4,5...). It is recommanded to use reference chromosome while perform variation discovery for each chromosome because loading reference genome would be much faster
+-a		Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labeled as numbers (1,2,3,4,5...). It is recommended to use reference chromosome while perform variation discovery for each chromosome because loading reference genome would be much faster
 
 -b		The taxaBamMap file contains information of taxon and its corresponding bam files. The bam file should have .bai file in the same folder.
 
--c		The switch of base alignment quality (BAQ) computaiton, 0 is diabled and 1 is enbabled. 
+-c		The switch of base alignment quality (BAQ) computation, 0 is disabled and 1 is enabled. 
 		(0 by default)
 
 -d		Minimum mapping quality (MQ) for an alignment to be used for variation calling. 
@@ -72,11 +73,11 @@ For **disc**, the options of are listed below.
 
 -o		The path of samtools.	
 ```
-The template of the taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/taxaBamMap.txt)
+The template of the taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/FastCall3/taxaBamMap.txt)
 
 Here is an example of running module disc of FastCall3 from command line,
 
-`java -Xmx100g -jar TIGER.jar -app FastCall2 -mod disc -a chr001.fa -b taxaBamMap.txt -c 0 -d 30 -e 20 -f 2 -g 0.2 -h 3 -i 0.8 -j 0.35 -k 0.2 -l 1 -m 32 -n /ing -o /usr/local/bin/samtools > log.txt &`
+`java -Xmx100g -jar TIGER.jar -app FastCall3 -mod disc -a chr001.fa -b taxaBamMap.txt -c 0 -d 30 -e 20 -f 2 -g 0.2 -h 3 -i 0.8 -j 0.35 -k 0.2 -l 1 -m 32 -n /ing -o /usr/local/bin/samtools > log.txt &`
 
 <br/>
 <hr/>
@@ -85,9 +86,9 @@ For **blib**, the options of are listed below.
 ```
 -app	App name.
 
--mod	Module name of FastCall 2.
+-mod	Module name of FastCall3.
 
--a		Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labelled as numbers (1,2,3,4,5...).
+-a		Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labeled as numbers (1,2,3,4,5...).
 
 -b		Chromosome or region on which genotyping will be performed
 		(e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
@@ -105,7 +106,7 @@ For **blib**, the options of are listed below.
 
 Here is an example of running module blib of FastCall3 from command line,
 
-`java -Xmx100g -jar TIGER.jar -app FastCall2 -mod blib -a chr001.fa -b 1 -c 2 -d 32 -e /ing -f /vLib > log.txt &`
+`java -Xmx100g -jar TIGER.jar -app FastCall3 -mod blib -a chr001.fa -b 1 -c 2 -d 32 -e /ing -f /vLib > log.txt &`
 
 <br/>
 <hr/>
@@ -114,7 +115,7 @@ For **vlib**, the options of are listed below.
 ```
 -app	App name.
 
--mod	Module name of FastCall 2.
+-mod	Module name of FastCall3.
 
 -a		The input genetic variation library file in binary format.
 
@@ -123,7 +124,7 @@ For **vlib**, the options of are listed below.
 
 Here is an example of running module vlib of FastCall3 from command line,
 
-`java -Xmx100g -jar TIGER.jar -app FastCall2 -mod vlib -a input.lib.gz -b output.lib.txt > log.txt &`
+`java -Xmx100g -jar TIGER.jar -app FastCall3 -mod vlib -a input.lib.gz -b output.lib.txt > log.txt &`
 
 <br/>
 <hr/>
@@ -140,7 +141,7 @@ For **clib**, the options of are listed below.
 
 -c		The output custom genetic variation library file.
 ```
-The template of the custom position file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/CustomPosition.txt).
+The template of the custom position file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/FastCall3/CustomPosition.txt).
 
 Here is an example of running module clib of FastCall3 from command line,
 
@@ -154,9 +155,9 @@ For **scan**, the options of are listed below.
 ```
 -app	App name.
 
--mod	Module name of FastCall 2.
+-mod	Module name of FastCall3.
 
--a		Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labelled as numbers (1,2,3,4,5...). It is recommended to use reference chromosome while perform genotyping for each chromosome because loading reference genome would be much faster.
+-a		Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labeled as numbers (1,2,3,4,5...). It is recommended to use reference chromosome while perform genotyping for each chromosome because loading reference genome would be much faster.
 
 -b		The taxaBamMap file contains information of taxon and its corresponding bam files. The bam file should have .bai file in the same folder.
 
@@ -165,7 +166,7 @@ For **scan**, the options of are listed below.
 -d		Chromosome or region on which genotyping will be performed.
 		(e.g. chromosome 1 is designated as 1, Region 1bp to 100000bp on chromosome 1 is 1:1,100000)
 
--e		The switch of base alignment quality (BAQ) computaiton, 0 is diabled and 1 is enbabled. 
+-e		The switch of base alignment quality (BAQ) computation, 0 is disabled and 1 is enabled. 
 		(0 by default)
 
 -f		Minimum mapping quality (MQ) for an alignment to be used for genotyping. 
@@ -183,11 +184,11 @@ For **scan**, the options of are listed below.
 
 -k		The directory of VCF output.
 ```
-The template of the taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/taxaBamMap.txt).
+The template of the taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/FastCall3/taxaBamMap.txt).
 
 Here is an example of running module scan of FastCall3 from command line,
 
-`java -Xmx100g -jar TIGER.jar -app FastCall2 -mod scan -a chr001.fa -b taxaBamMap.txt -c /vLib/1.lib.gz -d 1 -e 0 -f 30 -g 20 -h 0.05 -i /usr/local/bin/samtools -j 32 -k /gen > log.txt &`
+`java -Xmx100g -jar TIGER.jar -app FastCall3 -mod scan -a chr001.fa -b taxaBamMap.txt -c /vLib/1.lib.gz -d 1 -e 0 -f 30 -g 20 -h 0.05 -i /usr/local/bin/samtools -j 32 -k /gen > log.txt &`
 
 <br/>
 
@@ -196,6 +197,10 @@ Here is an example of running module scan of FastCall3 from command line,
 Fei Lu
 
 flu@genetics.ac.cn ; dr.lufei@gmail.com
+
+Da Zheng
+
+zhengda@genetics.ac.cn
 
 https://plantgeneticslab.github.io/home/
 
